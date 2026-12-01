@@ -2,7 +2,7 @@
 
 import { FormEvent, useEffect, useRef, useState } from 'react';
 import { z } from 'zod';
-import { signalChannelProviders } from '@gitroom/helpers/signalloop/channels';
+import { signalChannelNames, signalChannelProviders } from '@gitroom/helpers/signalloop/channels';
 import { MetricHistory } from '@gitroom/frontend/components/signalloop/metric-history';
 import { ContentStudio } from '@gitroom/frontend/components/signalloop/content-studio';
 import { SignalMark } from '@gitroom/frontend/components/signalloop/signal-mark';
@@ -12,14 +12,7 @@ import {
   useSignalContent,
 } from '@gitroom/frontend/components/signalloop/use-content';
 
-const channels = [
-  'Instagram',
-  'YouTube',
-  'X',
-  'LinkedIn',
-  'Xiaohongshu',
-  'Douyin',
-] as const;
+const channels = signalChannelNames;
 const statuses = [
   'Idea',
   'Draft',
@@ -1233,6 +1226,7 @@ export default function SignalLoopWorkspace({
       </main>
       <AddChannelDialog
         open={addingChannel}
+        accounts={accounts.data || []}
         onClose={() => {
           setAddingChannel(false);
           if (shared) void accounts.mutate();

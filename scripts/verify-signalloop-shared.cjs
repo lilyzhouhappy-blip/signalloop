@@ -47,6 +47,22 @@ const { chromium } = require('playwright');
       });
     }
     const [owner, other] = fixtures;
+    // The app owns one OAuth client; each signed-in workspace starts its own
+    // state and receives its own saved connection after consent.
+    async function oauthStart(fixture) {
+      const response = await fetch(
+        'http://localhost:3000/integrations/social/youtube?redirectUrl=http%3A%2F%2Flocalhost%3A4200%2Fworkspace',
+        { headers: { auth: fixture.token, showorg: fixture.org.id } }
+      );
+      assert.equal(response.status, 200, await response.clone().text());
+      const result = await response.json();
+      assert.ok(result.url);
+      return new URL(result.url).searchParams.get('state');
+    }
+    const ownerOAuthState = await oauthStart(owner);
+    const otherOAuthState = await oauthStart(other);
+    assert.ok(ownerOAuthState && otherOAuthState);
+    assert.notEqual(ownerOAuthState, otherOAuthState, 'OAuth state must be unique for each user flow');
     async function request(fixture, method, path, body) {
       return fetch(`http://localhost:3000/signalloop${path}`, {
         method,
@@ -163,6 +179,16 @@ const { chromium } = require('playwright');
       data: {
         organizationId: owner.org.id,
         name: 'Verification Instagram',
+        providerIdentifier: 'instagram',
+        type: 'social',
+        internalId: randomUUID(),
+        token: 'fixture-not-a-real-token',
+      },
+    });
+    const secondAccount = await db.integration.create({
+      data: {
+        organizationId: owner.org.id,
+        name: 'Second Instagram',
         providerIdentifier: 'instagram',
         type: 'social',
         internalId: randomUUID(),
@@ -333,11 +359,22 @@ const { chromium } = require('playwright');
       .getByRole('button', { name: 'Channels & Accounts', exact: true })
       .click();
     await page.getByText('Verification Instagram', { exact: true }).waitFor();
+    await page.getByText('Second Instagram', { exact: true }).waitFor();
     await page.route('**/integrations/social/*', route => route.fulfill({ json: { err: true } }));
     await page.getByRole('button', { name: 'Add channel', exact: true }).first().click();
     await page.getByRole('dialog', { name: 'Add a channel', exact: true }).waitFor();
-    await page.locator('.sl-provider-grid button:not([disabled])').first().click();
-    await page.getByRole('alert').filter({ hasText: 'could not start authorization' }).waitFor();
+    await page.locator('.sl-provider-grid button').filter({ hasText: 'Instagram' }).first().click();
+    await page.getByText('2 accounts connected', { exact: false }).waitFor();
+    await page.getByText('Second Instagram', { exact: true }).last().waitFor();
+    await page.getByRole('button', { name: 'All platforms' }).click();
+    await page.getByLabel('Search platforms').fill('Xiaohongshu');
+    await page.locator('.sl-provider-grid button').filter({ hasText: 'Xiaohongshu' }).click();
+    await page.getByText('A direct connector for Xiaohongshu is not available yet.', { exact: false }).waitFor();
+    await page.getByRole('button', { name: 'All platforms' }).click();
+    await page.getByLabel('Search platforms').fill('');
+    await page.locator('.sl-provider-grid button').filter({ hasText: 'YouTube' }).click();
+    await page.getByRole('button', { name: 'Continue to authorization' }).click();
+    await page.getByRole('alert').filter({ hasText: 'Authorization could not start' }).waitFor();
     await page.getByRole('button', { name: 'Close add channel' }).click();
     await page.unroute('**/integrations/social/*');
     await page.route('https://example.invalid/**', route => route.abort());
@@ -346,7 +383,8 @@ const { chromium } = require('playwright');
       await route.fulfill({ json: { url: 'https://example.invalid/oauth' } }).catch(() => {});
     });
     await page.getByRole('button', { name: 'Add channel', exact: true }).first().click();
-    await page.locator('.sl-provider-grid button:not([disabled])').first().click();
+    await page.locator('.sl-provider-grid button').filter({ hasText: 'YouTube' }).click();
+    await page.getByRole('button', { name: 'Continue to authorization' }).click();
     await page.getByRole('button', { name: 'Close add channel' }).click();
     await page.waitForTimeout(350);
     assert.ok(page.url().startsWith('http://localhost:4200/workspace'), 'Closing channel dialog must cancel pending authorization');
@@ -368,6 +406,7 @@ const { chromium } = require('playwright');
       fullPage: true,
     });
     assert.deepEqual(errors, []);
+    assert.ok(secondAccount.id);
     await page.screenshot({
       path: '/tmp/signalloop-shared.png',
       fullPage: true,

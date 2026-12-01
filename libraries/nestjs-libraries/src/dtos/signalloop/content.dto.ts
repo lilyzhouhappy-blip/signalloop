@@ -14,6 +14,7 @@ import {
   MinLength,
 } from 'class-validator';
 import { Transform } from 'class-transformer';
+import { signalChannelNames } from '@gitroom/helpers/signalloop/channels';
 
 export class SignalContentDto {
   @IsUUID()
@@ -36,7 +37,7 @@ export class SignalContentDto {
   @MaxLength(50000)
   body: string;
 
-  @IsIn(['Instagram', 'YouTube', 'X', 'LinkedIn', 'Xiaohongshu', 'Douyin'])
+  @IsIn(signalChannelNames)
   channel: string;
 
   @IsIn(['Idea', 'Draft', 'Scheduled', 'Published', 'Archived'])

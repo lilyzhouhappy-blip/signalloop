@@ -26,6 +26,10 @@ The repository's existing root ESLint config fails during config loading with a 
 - [x] Reuse existing platform account connections and workspace authorization
 - [x] Add channel entry points in the sidebar and accounts page; native platform chooser, OAuth start, authorization error feedback and signed-out prompt
 - [x] Revision conflicts, originating-workspace checks, draft export and manual metric history
+- [x] Searchable global channel directory with individual platform steps, connected account counts, additional platform families in content planning, and direct custom-field/instance connector forms
+- [x] Verify distinct YouTube OAuth states for two users and workspace-scoped account ownership in the local end-to-end test
+- [ ] Complete a live YouTube OAuth round trip after the deployment operator configures a Google Cloud app (setup: `docs/SignalLoop-YouTube-Connection.md`)
+- [ ] Replace classic Channels handoff for wallet and browser-extension connectors with native SignalLoop steps
 
 Shared-workspace verification: `node scripts/verify-signalloop-shared.cjs` passed against local PostgreSQL and the real authenticated API. Covers authorization, tenant isolation, stale revisions, validation, account ownership/channel matching, secret filtering, workspace binding, browser create/reload and account selection. Test fixtures are removed afterward. Frontend and backend TypeScript checks passed.
 
