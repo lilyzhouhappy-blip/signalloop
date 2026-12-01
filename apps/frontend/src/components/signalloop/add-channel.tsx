@@ -4,7 +4,7 @@ import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import useSWR from 'swr';
 import { useFetch } from '@gitroom/helpers/utils/custom.fetch';
 
-type Field = { key: string; label: string; type: 'text' | 'password'; defaultValue?: string; hint?: string };
+type Field = { key: string; label: string; type: 'text' | 'password'; defaultValue?: string; hint?: string; validation?: string };
 type Provider = { identifier: string; name: string; isExternal?: boolean; isWeb3?: boolean; isChromeExtension?: boolean; customFields?: Field[]; supported?: boolean };
 type Account = { id: string; name: string; providerIdentifier: string; disabled: boolean };
 // Discovery cards are never presented as working connectors until the server supplies an adapter.
@@ -65,6 +65,21 @@ export function AddChannelDialog({ open, onClose, shared, accounts = [] }: {
     if (selected.isWeb3 || selected.isChromeExtension) { window.location.assign('/launches'); return; }
     const request = new AbortController(); requestRef.current = request; setBusy(true); setError('');
     try {
+      let values: Record<string, string> = {};
+      if (selected.customFields?.length) {
+        if (!form) throw new Error('Enter the account details first.');
+        const data = new FormData(form);
+        values = Object.fromEntries(selected.customFields.map((field) => [field.key, String(data.get(field.key) || '')]));
+        for (const field of selected.customFields) {
+          if (!field.validation) continue;
+          const rule = field.validation;
+          const end = rule.lastIndexOf('/');
+          const regex = rule.startsWith('/') && end > 0
+            ? new RegExp(rule.slice(1, end), rule.slice(end + 1))
+            : new RegExp(rule);
+          if (!regex.test(values[field.key])) throw new Error(`Enter a valid ${field.label.toLowerCase()}.`);
+        }
+      }
       const params = new URLSearchParams({ redirectUrl: `${window.location.origin}/workspace` });
       if (selected.isExternal) {
         const url = new URL(instanceUrl);
@@ -75,8 +90,6 @@ export function AddChannelDialog({ open, onClose, shared, accounts = [] }: {
       const result = await response.json();
       if (!response.ok || result.err || !result.url) throw new Error('Authorization could not start. Check this platform’s app credentials and try again.');
       if (selected.customFields?.length) {
-        if (!form) throw new Error('Enter the account details first.');
-        const values = Object.fromEntries(selected.customFields.map((field) => [field.key, String(new FormData(form).get(field.key) || '')]));
         const code = btoa(unescape(encodeURIComponent(JSON.stringify(values))));
         const callback = await fetch(`/integrations/social-connect/${encodeURIComponent(selected.identifier)}`, {
           method: 'POST', body: JSON.stringify({ state: result.url, code, timezone: String(-new Date().getTimezoneOffset()) }), signal: request.signal,

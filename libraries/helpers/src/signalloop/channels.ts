@@ -16,7 +16,7 @@ export const signalChannelProviders: Record<string, readonly string[]> = {
   X: ['x'], LinkedIn: ['linkedin', 'linkedin-page'],
   Xiaohongshu: [], Douyin: [], Facebook: ['facebook'], Threads: ['threads'],
   TikTok: ['tiktok', 'tiktok-business'], Pinterest: ['pinterest'],
-  Reddit: ['reddit'], Bluesky: ['bluesky'], Mastodon: ['mastodon'],
+  Reddit: ['reddit'], Bluesky: ['bluesky'], Mastodon: ['mastodon', 'mastodon-custom'],
   Telegram: ['telegram'], Discord: ['discord'], Slack: ['slack'],
   Twitch: ['twitch'], Kick: ['kick'], Medium: ['medium'], 'Dev.to': ['devto'],
   Hashnode: ['hashnode'], WordPress: ['wordpress'], Tumblr: ['tumblr'],
