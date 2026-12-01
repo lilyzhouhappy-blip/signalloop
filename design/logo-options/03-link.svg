@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>SignalLoop — Link</title>
+  <defs><mask id="link-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><rect width="128" height="128" fill="white"/><path d="M52 66V69A24 24 0 0 0 76 93" fill="none" stroke="black" stroke-width="23"/></mask></defs>
+  <g transform="rotate(36 64 64)" fill="none" stroke-width="17">
+    <rect x="28" y="15" width="48" height="68" rx="24" stroke="#241421" mask="url(#link-cut)"/>
+    <rect x="52" y="45" width="48" height="68" rx="24" stroke="#F36AD4"/>
+  </g>
+</svg>

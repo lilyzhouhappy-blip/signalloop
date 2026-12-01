@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="850" viewBox="0 0 900 850">
+  <defs><mask id="link-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><rect width="128" height="128" fill="white"/><path d="M52 66V69A24 24 0 0 0 76 93" fill="none" stroke="black" stroke-width="23"/></mask><g id="mark"><g transform="rotate(36 64 64)" fill="none" stroke-width="17"><rect x="28" y="15" width="48" height="68" rx="24" stroke="currentColor" mask="url(#link-cut)"/><rect x="52" y="45" width="48" height="68" rx="24" stroke="#F36AD4"/></g></g></defs>
+  <rect width="900" height="850" fill="#FFFDF8"/>
+  <g font-family="Avenir Next, sans-serif" fill="#241421">
+    <text x="48" y="60" font-size="15" font-weight="600" letter-spacing="2">03 / LINK</text><text x="852" y="60" text-anchor="end" font-size="12" letter-spacing="1">SIGNALLOOP · LOGO STUDY</text>
+    <line x1="48" y1="88" x2="852" y2="88" stroke="#E9E3E7"/>
+    <rect x="336" y="146" width="228" height="228" rx="65" fill="#FFD9F4"/>
+    <use href="#mark" transform="translate(354 164) scale(1.5)" style="--cutout:#FFD9F4"/>
+    <text x="450" y="450" text-anchor="middle" font-size="62" font-weight="700" letter-spacing="-3">SignalLoop</text>
+    <text x="450" y="493" text-anchor="middle" font-size="16" fill="#6F626C">Many channels. One connected creative system.</text>
+    <rect x="48" y="550" width="804" height="170" rx="22" fill="#241421"/>
+    <use href="#mark" transform="translate(89 584) scale(.7)" color="#E7FF3F" style="--cutout:#241421"/>
+    <text x="198" y="645" font-size="38" font-weight="650" letter-spacing="-1.6" fill="#FFFDF8">SignalLoop</text>
+    <line x1="515" y1="587" x2="515" y2="680" stroke="#685260"/>
+    <rect x="560" y="590" width="84" height="84" rx="22" fill="#FFD9F4"/><use href="#mark" transform="translate(568 598) scale(.53)" style="--cutout:#FFD9F4"/>
+    <use href="#mark" transform="translate(686 614) scale(.32)" color="#FFFDF8" style="--cutout:#241421"/>
+    <use href="#mark" transform="translate(764 625) scale(.18)" color="#FFFDF8" style="--cutout:#241421"/>
+    <text x="48" y="776" font-size="11" letter-spacing="1.5" fill="#6F626C">CONNECTED · PLAYFUL · COLLABORATIVE</text>
+    <g transform="translate(665 759)"><circle r="9" fill="#241421"/><circle cx="35" r="9" fill="#F36AD4"/><circle cx="70" r="9" fill="#E7FF3F" stroke="#D6DBB4"/><circle cx="105" r="9" fill="#BFE9FF"/></g>
+  </g>
+</svg>

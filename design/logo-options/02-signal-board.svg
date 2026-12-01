@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="850" viewBox="0 0 900 850">
+  <defs><g id="mark"><path d="M92 23A49 49 0 1 0 112 74" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round"/><rect x="39" y="65" width="12" height="24" rx="6" fill="currentColor"/><rect x="58" y="49" width="12" height="40" rx="6" fill="currentColor"/><rect x="77" y="33" width="12" height="56" rx="6" fill="currentColor"/><circle cx="109" cy="39" r="10" fill="#F36AD4"/></g></defs>
+  <rect width="900" height="850" fill="#FFFDF8"/>
+  <g font-family="Avenir Next, sans-serif" fill="#241421">
+    <text x="48" y="60" font-size="15" font-weight="600" letter-spacing="2">02 / SIGNAL</text><text x="852" y="60" text-anchor="end" font-size="12" letter-spacing="1">SIGNALLOOP · LOGO STUDY</text>
+    <line x1="48" y1="88" x2="852" y2="88" stroke="#E9E3E7"/>
+    <rect x="336" y="146" width="228" height="228" rx="65" fill="#BFE9FF"/>
+    <use href="#mark" transform="translate(354 164) scale(1.5)"/>
+    <text x="450" y="450" text-anchor="middle" font-size="62" font-weight="700" letter-spacing="-3">SignalLoop</text>
+    <text x="450" y="493" text-anchor="middle" font-size="16" fill="#6F626C">A feedback loop. A signal worth following.</text>
+    <rect x="48" y="550" width="804" height="170" rx="22" fill="#241421"/>
+    <use href="#mark" transform="translate(89 584) scale(.7)" color="#E7FF3F"/>
+    <text x="198" y="645" font-size="38" font-weight="650" letter-spacing="-1.6" fill="#FFFDF8">SignalLoop</text>
+    <line x1="515" y1="587" x2="515" y2="680" stroke="#685260"/>
+    <rect x="560" y="590" width="84" height="84" rx="22" fill="#BFE9FF"/><use href="#mark" transform="translate(568 598) scale(.53)"/>
+    <use href="#mark" transform="translate(686 614) scale(.32)" color="#FFFDF8"/>
+    <use href="#mark" transform="translate(764 625) scale(.18)" color="#FFFDF8"/>
+    <text x="48" y="776" font-size="11" letter-spacing="1.5" fill="#6F626C">PRECISE · INTELLIGENT · CONFIDENT</text>
+    <g transform="translate(665 759)"><circle r="9" fill="#241421"/><circle cx="35" r="9" fill="#BFE9FF"/><circle cx="70" r="9" fill="#F36AD4"/><circle cx="105" r="9" fill="#E7FF3F" stroke="#D6DBB4"/></g>
+  </g>
+</svg>
